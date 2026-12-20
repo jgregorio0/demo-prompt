@@ -1,5 +1,5 @@
 ---
-name: jg-dotnet-best-practices
+name: jg-dotnet
 description: Writes, reviews and refactors C# / .NET code (.NET Framework and modern .NET) following proven best practices for value vs reference types, IDisposable and SafeHandle, strings and culture, DateTime parsing, dictionaries and ConcurrentDictionary, LINQ, exception handling, async/await and the TPL, UI thread marshaling, ADO.NET, dependency injection, reflection and expression trees, file I/O, JSON/XML serialization, cryptography and HttpClient. Use it when the user asks to write or review C# code, audit a .NET project or pull request, fix memory leaks, deadlocks, lost stack traces, SQL injection or performance problems in .NET, or asks for .NET / C# best practices, idioms or anti-patterns.
 ---
 

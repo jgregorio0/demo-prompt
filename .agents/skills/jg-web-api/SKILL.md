@@ -1,5 +1,5 @@
 ---
-name: jg-design-web-api
+name: jg-web-api
 description: Designs or redesigns web API contracts (REST/HTTP, also gRPC, GraphQL, webhooks or streaming when the context calls for it) from the consumer's perspective, and delivers a design document plus an OpenAPI 3 specification. It covers goal discovery with an API goals canvas, resources and HTTP methods, data and naming, error and success feedback, consistency, pagination and filtering, granularity, security and scopes, sensitive data, network efficiency and caching, async and batch operations, documentation, versioning and deprecation. Use it when the user asks to design, model, define, draft, review the design of, or improve an API, endpoints, resources, an OpenAPI/Swagger spec, an API contract or interface, API style guidelines, or asks "how should this API look". Not for auditing HTTP client code that consumes an API (use jg-audit-http-client-api).
 ---
 

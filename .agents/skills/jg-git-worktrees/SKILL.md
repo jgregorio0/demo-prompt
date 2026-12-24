@@ -1,5 +1,5 @@
 ---
-name: git-worktrees
+name: jg-git-worktrees
 description: 'Manage git worktrees'
 ---
 
@@ -12,15 +12,15 @@ Esta skill administra el ciclo de vida de Git Worktrees permitiendo crear, merge
 ## 📋 Comandos del Workflow
 
 ### 1. Crear Worktree
-Crea un nuevo directorio de trabajo aislado en `./.worktrees/{worktree-id}` y asigna una nueva rama llamada `feat/{worktree-id}`:
+Crea un nuevo directorio de trabajo aislado en `./.worktrees/{project-id}/{worktree-id}` y asigna una nueva rama llamada `feat/{worktree-id}`:
 
 ```bash
-git worktree add -b feat/{worktree-id} ./.worktrees/{worktree-id}
+git worktree add -b feat/{worktree-id} ./.worktrees/{project-id}/{worktree-id}
 ```
 
 **Ejemplo:**
 ```bash
-git worktree add -b feat/login-screen ./.worktrees/login-screen
+git worktree add -b feat/login-screen ./.worktrees/demo-project/login-screen
 ```
 
 ---
@@ -43,13 +43,13 @@ git merge feat/login-screen
 Limpia la estructura de directorios borrando el worktree y posteriormente elimina la rama de Git asociada:
 
 ```bash
-git worktree remove ./.worktrees/{worktree-id}
+git worktree remove ./.worktrees/{project-id}/{worktree-id}
 git branch -d feat/{worktree-id}
 ```
 
 **Ejemplo:**
 ```bash
-git worktree remove ./.worktrees/login-screen
+git worktree remove ./.worktrees/demo-project/login-screen
 git branch -d feat/login-screen
 ```
 
@@ -59,5 +59,5 @@ git branch -d feat/login-screen
 
 - **Nombre de la skill:** `git-worktrees`
 - **Prefijo de rama:** `feat/`
-- **Directorio base:** `./.worktrees/`
+- **Directorio base:** `./.worktrees`
 - **Uso previsto:** Automatización de flujos con Git Worktrees en proyectos de desarrollo.

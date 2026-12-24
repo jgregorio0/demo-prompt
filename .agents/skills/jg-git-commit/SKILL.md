@@ -1,8 +1,8 @@
 ---
 name: jg-git-commit
-description: 'Examines the diff, stages related files and creates one or more Git commits with Conventional Commits messages, following the repository commit rules. Use it when the user asks to commit, make a commit, split changes into several commits, asks for a conventional commit, or types /commit. Not for writing a message without committing, pushing, opening pull requests, rebasing or rewriting history.'
+description: 'Examines the diff, stages related files and creates one or more Git commits with Conventional Commits messages, following the repository commit rules. Use it when the user asks to commit, make a commit, split changes into several commits, asks for a conventional commit, or types /commit. Not for writing a message without committing, pushing, opening pull requests, rebasing or rewriting history. Spanish triggers: "haz un commit", "commitea", "confirma los cambios", "separa en varios commits".'
 license: MIT
-compatibility: 'Requires Git. The `--resolved` option of `git add` requires Git 2.56 or later. Older versions use the fallback in `references/in-progress-operations.md`.'
+compatibility: 'Requires Git.'
 allowed-tools: Bash(git:*)
 ---
 
@@ -74,7 +74,7 @@ git diff --staged
 git diff
 ```
 
-If there are no changes, run the checks at the start of step 3. If they find `MERGE_HEAD`, continue. If not, tell the user what `git status --long` shows. Do not make an empty commit.
+If there are no changes and step 3 finds no operation in progress, tell the user what `git status --long` shows. Do not make an empty commit.
 
 ### 3. Stage the files
 
@@ -107,11 +107,15 @@ git add -- src/components/
 
 ### 4. Write the message
 
+Skip this step when step 3 finds `MERGE_HEAD`, `CHERRY_PICK_HEAD` or `REVERT_HEAD`: go to step 5.
+
 Get each part from the diff:
 
 - **Type**: The kind of change.
-- **Scope**: The module or the area that the change affects.
+- **Scope**: The module or the area that the change affects. Reuse the scopes seen in `git log`.
 - **Summary**: What changed, in one line.
+
+If the diff mixes types, split it into commits (step 3). Do not pick an in-between type.
 
 ### 5. Commit
 
@@ -126,7 +130,7 @@ git commit -m "feat(auth): add token refresh"
 git commit -m "fix(parser): accept empty input" -m "An empty file caused a crash." -m "Closes: #123"
 ```
 
-For a long message, write the message to a temporary file outside the working tree, so it cannot be staged by mistake. Then run `git commit -F <file>`.
+For a long message, add one more `-m` option for each paragraph. Do not write the message to a file.
 
 ### 6. Make sure that the commit is correct
 
